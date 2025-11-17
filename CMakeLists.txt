@@ -3,6 +3,8 @@ project(tplc VERSION 0.1.0 LANGUAGES C)
 
 add_executable(${PROJECT_NAME}
     src/main.c
+    src/token.c
+    src/token.h
 )
 
 set_property(TARGET ${PROJECT_NAME} PROPERTY C_STANDARD 99)
