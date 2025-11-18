@@ -67,9 +67,6 @@ typedef struct Token {
     } as;
 } Token;
 
-Token make_symbol_token(size_t line, size_t column, Token_Type type);
-Token make_number_token(size_t line, size_t column, int32_t value);
-Token make_error_token(size_t line, size_t column, const char *message);
-Token make_identifier_token(size_t line, size_t column, const char *str, size_t length);
+const char *token_type_to_str(Token_Type type);
 
 #endif /* TOKEN_H */

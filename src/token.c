@@ -1,39 +1,74 @@
 #include "token.h"
 
-Token make_symbol_token(size_t line, size_t column, Token_Type type) {
-    return (Token){
-        .line = line,
-        .column = column,
-        .type = type,
-    };
-}
-
-Token make_number_token(size_t line, size_t column, int32_t value) {
-    return (Token){
-        .line = line,
-        .column = column,
-        .type = TOK_NUMBER,
-        .as.number.value = value,
-    };
-}
-
-Token make_error_token(size_t line, size_t column, const char *message) {
-    return (Token){
-        .line = line,
-        .column = column,
-        .type = TOK_ERROR,
-        .as.error.message = message,
-    };
-}
-
-Token make_identifier_token(size_t line, size_t column, const char *str, size_t length) {
-    return (Token){
-        .line = line,
-        .column = column,
-        .as.identifier =
-            {
-                .str = str,
-                .length = length,
-            },
-    };
+const char *token_type_to_str(Token_Type type) {
+    switch (type) {
+    case TOK_EOF:
+        return "TOK_EOF";
+    case TOK_LEFT_PAREN:
+        return "TOK_LEFT_PAREN";
+    case TOK_RIGHT_PAREN:
+        return "TOK_RIGHT_PAREN";
+    case TOK_LEFT_BRACKET:
+        return "TOK_LEFT_BRACKET";
+    case TOK_RIGHT_BRACKET:
+        return "TOK_RIGHT_BRACKET";
+    case TOK_LEFT_BRACE:
+        return "TOK_LEFT_BRACE";
+    case TOK_RIGHT_BRACE:
+        return "TOK_RIGHT_BRACE";
+    case TOK_DOT:
+        return "TOK_DOT";
+    case TOK_COMMA:
+        return "TOK_COMMA";
+    case TOK_COLON:
+        return "TOK_COLON";
+    case TOK_SEMICOLON:
+        return "TOK_SEMICOLON";
+    case TOK_PLUS:
+        return "TOK_PLUS";
+    case TOK_MINUS:
+        return "TOK_MINUS";
+    case TOK_STAR:
+        return "TOK_STAR";
+    case TOK_SLASH:
+        return "TOK_SLASH";
+    case TOK_EQUAL:
+        return "TOK_EQUAL";
+    case TOK_EQUAL_EQUAL:
+        return "TOK_EQUAL_EQUAL";
+    case TOK_BANG:
+        return "TOK_BANG";
+    case TOK_BANG_EQUAL:
+        return "TOK_BANG_EQUAL";
+    case TOK_LESS:
+        return "TOK_LESS";
+    case TOK_LESS_EQUAL:
+        return "TOK_LESS_EQUAL";
+    case TOK_GREATER:
+        return "TOK_GREATER";
+    case TOK_GREATER_EQUAL:
+        return "TOK_GREATER_EQUAL";
+    case TOK_NUMBER:
+        return "TOK_NUMBER";
+    case TOK_IDENTIFIER:
+        return "TOK_IDENTIFIER";
+    case TOK_TRUE:
+        return "TOK_TRUE";
+    case TOK_FALSE:
+        return "TOK_FALSE";
+    case TOK_AND:
+        return "TOK_AND";
+    case TOK_OR:
+        return "TOK_OR";
+    case TOK_IF:
+        return "TOK_IF";
+    case TOK_ELSE:
+        return "TOK_ELSE";
+    case TOK_WHILE:
+        return "TOK_WHILE";
+    case TOK_ERROR:
+        return "TOK_ERROR";
+    default:
+        return "Unknown";
+    }
 }
